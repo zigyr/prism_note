@@ -1,0 +1,56 @@
+/* ============================================
+   Prism Design Tokens
+   品牌：冷静 · 精密 · 克制
+   深色模式唯一，移动端优先
+   ============================================ */
+
+:root {
+  /* ---- 背景层级 ---- */
+  --bg-deep:    #0a0f0f;
+  --bg-surface: #111617;
+  --bg-raised:  #1a1f20;
+
+  /* ---- 文字层级 — ≥4.5:1 vs --bg-deep ---- */
+  --text-primary:   #e0e4e4;
+  --text-secondary: #889090;
+  --text-muted:     #5a6262;
+
+  /* ---- 强调色 — 冷蓝，占 <10% ---- */
+  --accent:      #6cb8c0;
+  --accent-dim:  #3d7278;
+
+  /* ---- 状态色 — 极少使用 ---- */
+  --warn:  #c9a44b;
+  --err:   #b85c5c;
+
+  /* ---- 边框 ---- */
+  --border:        #252a2b;
+  --border-subtle: #1a1f20;
+
+  /* ---- 间距 ---- */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* ---- 字体 ---- */
+  --font-sans: "PingFang SC", "Noto Sans SC", "Source Han Sans CN",
+    -apple-system, "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "Cascadia Code", "Source Code Pro",
+    "Courier New", monospace;
+
+  --text-base: 18px;
+  --text-sm:   14px;
+  --text-xs:   12px;
+  --leading:   1.75;
+
+  /* ---- 圆角 ---- */
+  --radius-sm: 4px;
+  --radius:    6px;
+
+  /* ---- 图标 ---- */
+  --icon-size: 28px;
+  --icon-gap:  14px;
+}
