@@ -15,11 +15,16 @@
   --text-secondary: #889090;
   --text-muted:     #5a6262;
 
-  /* ---- 强调色 — 冷蓝，占 <10% ---- */
-  --accent:      #6cb8c0;
-  --accent-dim:  #3d7278;
+  /* ---- 强调色 — 浅紫，占 <10% ---- */
+  --accent:      #b39ddb;
+  --accent-dim:  #6b5b8a;
 
-  /* ---- 状态色 — 极少使用 ---- */
+  /* ---- 状态色 — 模块状态圆点 ---- */
+  --status-ready:      #6abf6a;
+  --status-processing: #7a7a7a;
+  --status-stale:      #c9a44b;
+  --status-error:      #b85c5c;
+
   --warn:  #c9a44b;
   --err:   #b85c5c;
 

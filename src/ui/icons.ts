@@ -21,11 +21,11 @@ const icons: Record<IconName, string> = {
     <line x1="8" y1="17" x2="13" y2="17" />
   </svg>`,
 
-  /** 1-3 事实回望 — 同心弧 / 回声 */
+  /** 1-3 Trace — 回溯踪迹 / 时间涟漪 */
   "1-3": `<svg viewBox="0 0 24 24">
-    <path d="M4 12a8 8 0 0 1 8-8" />
-    <path d="M4 12a12 12 0 0 1 12-12" />
-    <path d="M4 12a4 4 0 0 1 4-4" />
+    <circle cx="12" cy="12" r="3" />
+    <circle cx="12" cy="12" r="7" opacity="0.5" />
+    <circle cx="12" cy="12" r="11" opacity="0.25" />
   </svg>`,
 
   /** 2-1 Todo — 复选框 + 对勾 */

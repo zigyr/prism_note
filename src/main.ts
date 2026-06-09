@@ -17,7 +17,7 @@ import { setSelectedDate } from "./core/state";
 import { renderLanding } from "./views/landing";
 import { renderLogicWriting } from "./views/logic-writing";
 import { renderCognitionArticle } from "./views/cognition-article";
-import { renderFactEcho } from "./views/fact-echo";
+import { renderTrace } from "./views/trace";
 import { renderTodo } from "./views/todo";
 import { renderTimeline } from "./views/timeline";
 import { renderFable } from "./views/fable";
@@ -43,11 +43,11 @@ router.on("/module/1-1", () => {
 });
 
 router.on("/module/1-2", () => {
-  renderCognitionArticle(mount(), null);
+  renderCognitionArticle(mount());
 });
 
 router.on("/module/1-3", () => {
-  renderFactEcho(mount());
+  renderTrace(mount());
 });
 
 router.on("/module/2-1", () => {
@@ -59,7 +59,7 @@ router.on("/module/2-2", () => {
 });
 
 router.on("/module/3-1", () => {
-  renderFable(mount(), null);
+  renderFable(mount());
 });
 
 router.otherwise(() => {

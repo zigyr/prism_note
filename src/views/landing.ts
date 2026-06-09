@@ -1,12 +1,13 @@
 /* ============================================
    Landing View — 主页
-   目录列表布局：品牌头部 + 模块文件列表
+   目录列表布局：品牌头部 + 模块文件列表 + 状态指示
    ============================================ */
 
 import { router } from "../core/router";
 import { MODULE_ICON_IDS, getModuleIcon } from "../ui/icons";
 import { MODULE_META } from "../data/mock";
-import type { ModuleMeta } from "../core/types";
+import { getModuleStatus, getSelectedDate } from "../core/state";
+import type { ModuleMeta, ModuleStatus } from "../core/types";
 
 export function renderLanding(container: HTMLElement): void {
   const entries = MODULE_ICON_IDS.map((id) =>
@@ -50,6 +51,7 @@ export function renderLanding(container: HTMLElement): void {
 }
 
 function renderModuleEntry(id: string, meta: ModuleMeta): string {
+  const status = getModuleStatus(id);
   return `
     <button class="dir-entry" data-module="${id}">
       <span class="dir-entry__icon">
@@ -59,9 +61,23 @@ function renderModuleEntry(id: string, meta: ModuleMeta): string {
         <span class="dir-entry__title">${escapeHtml(meta.title)}</span>
         <span class="dir-entry__desc">${escapeHtml(meta.description)}</span>
       </span>
+      <span class="dir-entry__status">
+        ${renderStatusDot(status)}
+      </span>
       <span class="dir-entry__arrow">→</span>
     </button>
   `;
+}
+
+function renderStatusDot(status: ModuleStatus): string {
+  const labels: Record<ModuleStatus, string> = {
+    ready:      "数据就绪",
+    processing: "处理中",
+    stale:      "数据已过时",
+    error:      "处理失败",
+    empty:      "暂无数据",
+  };
+  return `<span class="status-dot status-dot--${status}" title="${labels[status]}" aria-label="${labels[status]}"></span>`;
 }
 
 function escapeHtml(text: string): string {

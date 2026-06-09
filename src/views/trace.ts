@@ -1,17 +1,17 @@
 /* ============================================
-   1-3: 事实回望
+   1-3: Trace
    认知型模块，每日午夜自动生成，逐日累积为列表
    ============================================ */
 
 import { router } from "../core/router";
-import { FACT_ECHOES } from "../data/mock";
-import type { FactEcho } from "../core/types";
+import { TRACES } from "../data/mock";
+import type { Trace } from "../core/types";
 
-export function renderFactEcho(container: HTMLElement): void {
+export function renderTrace(container: HTMLElement): void {
   container.innerHTML = `
     <div class="top-bar">
       <button class="top-bar__back" aria-label="返回">←</button>
-      <span class="top-bar__title">事实回望</span>
+      <span class="top-bar__title">Trace</span>
     </div>
     ${renderContent()}
   `;
@@ -20,24 +20,32 @@ export function renderFactEcho(container: HTMLElement): void {
 }
 
 function renderContent(): string {
-  if (FACT_ECHOES.length === 0) {
+  if (TRACES.length === 0) {
     return `
-      <div class="date-bar__hint">暂无回望记录，每日午夜自动生成。</div>
+      <div class="date-bar__hint">
+        暂无回溯记录。<br/>
+        <span style="font-size:var(--text-xs);color:var(--text-muted);">
+          每日午夜自动生成，至少需要 3 天数据。
+        </span>
+      </div>
     `;
   }
 
-  const items = FACT_ECHOES.map(
+  const items = TRACES.map(
     (e) => `
-      <li class="echo-list__item">
-        <span class="echo-list__date">${esc(e.date)}</span>
-        <p class="echo-list__text">${esc(e.fact)}</p>
+      <li class="trace-list__item">
+        <div class="trace-list__meta">
+          <span class="trace-list__date">${esc(e.date)}</span>
+          <span class="trace-list__span">回溯 ${e.spanDays} 天</span>
+        </div>
+        <p class="trace-list__text">${esc(e.fact)}</p>
       </li>
     `
   ).join("");
 
   return `
     <div class="module-view">
-      <ul class="echo-list">${items}</ul>
+      <ul class="trace-list">${items}</ul>
     </div>
   `;
 }

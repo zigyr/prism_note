@@ -58,30 +58,47 @@ export interface TodoOutput {
 }
 
 export interface TodoEntry {
+  id: string;
   text: string;
   done: boolean;
+  sourceNoteId: string;
+  createdAt: Date;
+  completedAt: Date | null;
 }
 
-/** 1-3: 事实回望 */
-export interface FactEcho {
+/** 1-3: Trace — 跨日事实回溯 */
+export interface Trace {
+  id: string;
   date: string;
   fact: string;
-  sourceNoteRef: string;
+  sourceNoteRefs: string[];
+  spanDays: number;
+}
+
+/** 模块数据状态 */
+export type ModuleStatus = "ready" | "processing" | "stale" | "error" | "empty";
+
+export interface ModuleStatusMap {
+  [moduleId: string]: ModuleStatus;
 }
 
 /** 1-2: 认知提升文章 (手动触发) */
 export interface CognitionArticle {
+  id: string;
   title: string;
   content: string;
   generatedAt: Date;
+  sourceNoteIds: string[];
 }
 
 /** 3-1: 寓言故事 (独立模块) */
 export interface FableStory {
+  id: string;
   title: string;
   story: string;
   concept: string;
   domain: string;
+  generatedAt: Date;
 }
 
 // ---- 模块元数据 ----
@@ -89,6 +106,6 @@ export interface ModuleMeta {
   id: string;
   title: string;
   type: "cognitive" | "render" | "standalone";
-  trigger: "auto" | "manual";
+  trigger: "auto" | "manual" | "scheduled";
   description: string;
 }
